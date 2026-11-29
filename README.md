@@ -6,8 +6,19 @@ A Spring Boot website for personalized English and Spanish lessons.
 
 - Java 17
 - PostgreSQL 16
+- Git
 - Maven Wrapper included in this repository
 - Docker Desktop, only if you want to use Docker
+
+## 1. Download the project
+
+Clone the repository and enter its folder:
+
+```powershell
+cd 'the_folder_where_you_want_to_store_the_project' 
+git clone https://github.com/albsanchez05/albprojects-landingpage.git
+
+```
 
 ## Option 1: Run with Docker
 
