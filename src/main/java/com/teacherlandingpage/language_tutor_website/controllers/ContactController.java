@@ -53,25 +53,6 @@ public class ContactController {
         // Language and navigation attributes
         model.addAttribute("targetLanguage", targetLang);
         model.addAttribute("isEnglishCourse", isEnglishCourse);
-        model.addAttribute("selectedReason", reason);
-
-        // Localized navigation text based on the target language
-        model.addAttribute("navBack", isEnglishCourse ? "← Volver a Ver Clases" : "← Back to Lessons");
-        model.addAttribute("formTitle", isEnglishCourse ? "Contacto y Disponibilidad de Clases" : "Contact & Lesson Availability");
-        model.addAttribute("formSubtitle", isEnglishCourse ?
-                "Rellena el siguiente formulario para consultar la disponibilidad de horarios o personalizar tu plan de clases." :
-                "Fill out the form below to inquire about schedule availability or customized lesson plans.");
-        model.addAttribute("labelName", isEnglishCourse ? "Tu Nombre" : "Your Name");
-        model.addAttribute("labelEmail", isEnglishCourse ? "Correo Electrónico" : "Email Address");
-        model.addAttribute("labelPhone", isEnglishCourse ? "Número de Teléfono / Móvil" : "Mobile / Phone Number");
-        model.addAttribute("labelLanguage", isEnglishCourse ? "Idioma que quieres aprender" : "Language You Want to Learn");
-        model.addAttribute("labelMessage", isEnglishCourse ? "Tu Mensaje / Objetivos" : "Your Message / Goals");
-        model.addAttribute("placeholderName", isEnglishCourse ? "ej. Juan Pérez" : "e.g. Jane Doe");
-        model.addAttribute("placeholderPhone", isEnglishCourse ? "ej. +34 600 000 000" : "e.g. +1 555 123 4567");
-        model.addAttribute("placeholderMessage", isEnglishCourse ?
-                "Cuéntame un poco sobre tu nivel actual, objetivos y disponibilidad de horarios..." :
-                "Tell me a bit about your current level, goals, and preferred learning schedule...");
-        model.addAttribute("submitBtnText", isEnglishCourse ? "Enviar Consulta" : "Send Inquiry");
         model.addAttribute("retentionDays", retentionDays);
 
         return "contact";
