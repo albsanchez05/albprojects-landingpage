@@ -17,7 +17,6 @@ Clone the repository and enter its folder:
 ```powershell
 cd 'the_folder_where_you_want_to_store_the_project' 
 git clone https://github.com/albsanchez05/albprojects-landingpage.git
-cd albprojects-landingpage
 ```
 
 ## Option 1: Run with Docker
