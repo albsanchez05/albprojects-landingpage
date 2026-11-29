@@ -1,37 +1,52 @@
-version: '3.8'
-
 services:
   # Database Service
   tutor-db:
     image: postgres:16-alpine
     container_name: tutor-postgres-db
-    restart: always
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password123}
-      POSTGRES_DB: ${POSTGRES_DB:-languagedb}
-    ports:
-      - "5433:5432"  # Changed local host port to 5433
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER must be set}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB must be set}
+
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 
   # Spring Boot + Thymeleaf Web Application Service
   tutor-app:
     build: .
     container_name: tutor-web-app
-    restart: always
+    restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
       # Connects to the 'tutor-db' service host defined above
-      SPRING_DATASOURCE_URL: jdbc:postgresql://tutor-db:5432/languagedb
-      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
-      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-password123}
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
-      SPRING_JPA_SHOW_SQL: "true"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://tutor-db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:?POSTGRES_USER must be set}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      APP_ADMIN_USERNAME: ${APP_ADMIN_USERNAME:?APP_ADMIN_USERNAME must be set}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:?APP_ADMIN_PASSWORD must be set}
+      APP_SITE_URL: ${APP_SITE_URL:?APP_SITE_URL must be set}
+      SERVER_SESSION_COOKIE_SECURE: ${SERVER_SESSION_COOKIE_SECURE:-false}
+      LOG_FILE: /app/logs/application.log
     depends_on:
-      - tutor-db
+      tutor-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:8080/actuator/health/readiness || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 45s
+    volumes:
+      - app_logs:/app/logs
 
 volumes:
   postgres_data:
+  app_logs:

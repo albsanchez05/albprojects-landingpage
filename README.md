@@ -76,4 +76,50 @@ retention period, set `APP_INQUIRY_RETENTION_DAYS`.
 - GET/POST /contact : Student inquiry form
 - GET /sitemap.xml : Public-page sitemap for search engines
 - GET /robots.txt : Crawler access rules
+- GET /actuator/health : Application and PostgreSQL health status
 - GET /admin/inquiries : Admin inquiry table view
+
+## Production Deployment Hardening
+
+The Compose configuration requires secrets instead of providing fallback
+passwords. Store them in the deployment environment or a secret manager; do
+not commit a `.env` file containing real credentials:
+
+```powershell
+$env:POSTGRES_USER = "tutor_app"
+$env:POSTGRES_PASSWORD = "generate-a-long-random-password"
+$env:POSTGRES_DB = "languagedb"
+$env:APP_ADMIN_USERNAME = "admin"
+$env:APP_ADMIN_PASSWORD = "generate-another-long-random-password"
+$env:APP_SITE_URL = "https://your-domain.example"
+docker compose up --build -d
+```
+
+PostgreSQL readiness is checked before the application starts, and the
+application exposes `/actuator/health` with database health included without
+revealing sensitive details. The container runs as a non-root `app` user,
+stores rotated application logs in the `app_logs` volume, and uses Flyway for
+schema changes.
+
+Create regular PostgreSQL backups with the included PowerShell script. Install
+the PostgreSQL client tools first, set `POSTGRES_PASSWORD`, and copy backups
+to storage outside the host:
+
+```powershell
+.\scripts\backup-postgres.ps1 -BackupDirectory "D:\secure-backups\language-tutor"
+```
+
+Test restores regularly with `pg_restore` against a separate database. A
+backup that has never been restored is not a verified backup.
+For a Compose database without a published PostgreSQL port, run the dump
+inside the database container instead:
+
+```powershell
+docker compose exec -T tutor-db pg_dump -U $env:POSTGRES_USER -d $env:POSTGRES_DB -Fc > "D:\secure-backups\languagedb.dump"
+```
+
+Terminate HTTPS at a managed load balancer or reverse proxy such as Nginx or
+Traefik. Redirect HTTP to HTTPS, forward `X-Forwarded-Proto`, set
+`APP_SITE_URL` to the public HTTPS URL, and keep
+`SERVER_SESSION_COOKIE_SECURE=true`. Do not expose PostgreSQL's container port
+publicly; the Compose configuration keeps it on the private Docker network.

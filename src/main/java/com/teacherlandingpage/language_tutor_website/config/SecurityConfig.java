@@ -19,7 +19,7 @@ public class SecurityConfig
     {
         http
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/admin/login", "/css/**", "/images/**").permitAll()
+                .requestMatchers("/admin/login", "/actuator/health", "/actuator/health/**", "/css/**", "/images/**").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().permitAll()
             )
