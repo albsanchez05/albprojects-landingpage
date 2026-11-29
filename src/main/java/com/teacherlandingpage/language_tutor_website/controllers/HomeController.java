@@ -25,7 +25,7 @@ public class HomeController
     @GetMapping( "/learn-english" )
     public String learnEnglish( Model model )
     {
-        model.addAttribute("packages", lessonPackageRepository.findByTargetLanguage("ENGLISH"));
+        addPackageData(model, "ENGLISH");
         model.addAttribute("pageTitle", "Cursos, Metodologia, y Tarifas");
         model.addAttribute("bannerSubtitle", "Clases personalizadas adaptadas a tus objetivos profesionales y personales.");
         model.addAttribute("navBack", "← Volver a la selección de idioma");
@@ -42,7 +42,7 @@ public class HomeController
     @GetMapping( "/learn-spanish" )
     public String learnSpanish( Model model )
     {
-        model.addAttribute("packages", lessonPackageRepository.findByTargetLanguage("SPANISH"));
+        addPackageData(model, "SPANISH");
         model.addAttribute("pageTitle", "Courses, Methodology, and Rates");
         model.addAttribute("bannerSubtitle", "Costumized Spanish lessons designed for fast conversational fluency.");
         model.addAttribute("navBack", "← Back to Language Selection");
@@ -54,5 +54,17 @@ public class HomeController
         model.addAttribute("ctaBtnText", "Contact for Lesson Availability");
         model.addAttribute("targetLanguage", "SPANISH");
         return "lessons";
+    }
+
+    private void addPackageData(Model model, String targetLanguage)
+    {
+        model.addAttribute(
+            "packages",
+            lessonPackageRepository.findByTargetLanguageAndGroupClassOrderByIdAsc(targetLanguage, false)
+        );
+        model.addAttribute(
+            "groupPackage",
+            lessonPackageRepository.findFirstByTargetLanguageAndGroupClassOrderByIdAsc(targetLanguage, true)
+        );
     }
 }

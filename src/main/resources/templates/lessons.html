@@ -237,104 +237,48 @@
         </div>
 
         <div class="row g-4">
-            <!-- Card 1: Básico (A1 - A2) -->
-            <div class="col-md-6 col-lg-3">
+            <div class="col-md-6 col-lg-3" th:each="lessonPackage : ${packages}">
                 <div class="wse-card p-4 h-100 d-flex flex-column justify-content-between bg-white border-0">
                     <div>
-                        <span class="badge bg-light text-forest-green fw-bold mb-2">A1 · A2</span>
+                        <span class="badge bg-light text-forest-green fw-bold mb-2"
+                              th:switch="${lessonPackage.levelCode}">
+                            <span th:case="'basico'">A1 · A2</span>
+                            <span th:case="'intermedio'">B1 · B2</span>
+                            <span th:case="'avanzado'">C1</span>
+                            <span th:case="'conversacional'">C2 · Day-to-Day</span>
+                        </span>
                         <h3 class="h5 fw-bold text-woodland-dark mb-2"
-                            th:text="${targetLanguage == 'ENGLISH' ? 'Básico' : 'Beginner'}">Básico</h3>
+                            th:text="${lessonPackage.title}">Lesson package</h3>
                         <p class="text-muted small mb-3"
-                           th:text="${targetLanguage == 'ENGLISH' ?
-                                   'Presentaciones personales, compras, viajes y frases esenciales del día a día.' :
-                                   'Personal introductions, daily shopping, travel basics, and routine expressions.'}">
+                           th:text="${lessonPackage.description}">
+                            Lesson package description
                         </p>
                     </div>
                     <div>
-                        <div class="fs-4 fw-bold text-forest-green mb-3">$25 <span class="fs-6 text-muted fw-normal">/ hora</span></div>
-                        <a th:href="@{/levels/basico(lang=${targetLanguage})}" class="btn btn-sm btn-wse-outline w-100 mb-2">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Ver plan de estudios' : 'View Level Curriculum'}">Ver plan de estudios</span>
+                        <div class="fs-4 fw-bold text-forest-green mb-3">
+                            <span th:text="${'€' + #numbers.formatDecimal(lessonPackage.hourlyRate, 1, 2)}">€25.00</span>
+                            <span class="fs-6 text-muted fw-normal" th:text="${rateSuffix}"> / hora</span>
+                        </div>
+                        <a th:href="@{/levels/{levelCode}(levelCode=${lessonPackage.levelCode},lang=${targetLanguage})}"
+                           class="btn btn-sm btn-wse-outline w-100 mb-2">
+                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Ver plan de estudios' : 'View Level Curriculum'}">
+                                View Level Curriculum
+                            </span>
                         </a>
-                        <a th:href="@{/contact(lang=${targetLanguage},reason='Elegir nivel - Básico')}" class="btn btn-sm btn-wse-primary w-100">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Elegir Nivel' : 'Select Tier'}">Elegir Nivel</span>
+                        <a th:href="@{/contact(lang=${targetLanguage},reason=${lessonPackage.title})}"
+                           class="btn btn-sm btn-wse-primary w-100">
+                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Elegir Nivel' : 'Select Tier'}">
+                                Select Tier
+                            </span>
                         </a>
                     </div>
                 </div>
             </div>
-
-            <!-- Card 2: Intermedio (B1 - B2) -->
-            <div class="col-md-6 col-lg-3">
-                <div class="wse-card p-4 h-100 d-flex flex-column justify-content-between bg-white border-0">
-                    <div>
-                        <span class="badge bg-light text-forest-green fw-bold mb-2">B1 · B2</span>
-                        <h3 class="h5 fw-bold text-woodland-dark mb-2"
-                            th:text="${targetLanguage == 'ENGLISH' ? 'Intermedio' : 'Intermediate'}">Intermedio</h3>
-                        <p class="text-muted small mb-3"
-                           th:text="${targetLanguage == 'ENGLISH' ?
-                                   'Conversación fluida, debates, reuniones laborales y expresión de opiniones.' :
-                                   'Workplace discussions, expressing opinions, debate readiness, and media texts.'}">
-                        </p>
-                    </div>
-                    <div>
-                        <div class="fs-4 fw-bold text-forest-green mb-3">$25 <span class="fs-6 text-muted fw-normal">/ hora</span></div>
-                        <a th:href="@{/levels/intermedio(lang=${targetLanguage})}" class="btn btn-sm btn-wse-outline w-100 mb-2">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Ver plan de estudios' : 'View Level Curriculum'}">Ver plan de estudios</span>
-                        </a>
-                        <a th:href="@{/contact(lang=${targetLanguage},reason='Elegir nivel - Intermedio')}" class="btn btn-sm btn-wse-primary w-100">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Elegir Nivel' : 'Select Tier'}">Elegir Nivel</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3: Avanzado (C1) -->
-            <div class="col-md-6 col-lg-3">
-                <div class="wse-card p-4 h-100 d-flex flex-column justify-content-between bg-white border-0">
-                    <div>
-                        <span class="badge bg-light text-forest-green fw-bold mb-2">C1</span>
-                        <h3 class="h5 fw-bold text-woodland-dark mb-2"
-                            th:text="${targetLanguage == 'ENGLISH' ? 'Avanzado' : 'Advanced'}">Avanzado</h3>
-                        <p class="text-muted small mb-3"
-                           th:text="${targetLanguage == 'ENGLISH' ?
-                                   'Preparación de entrevistas de trabajo, negociación ejecutiva y presentaciones complejas.' :
-                                   'Job interviews, executive negotiations, technical reports, and spontaneous speech.'}">
-                        </p>
-                    </div>
-                    <div>
-                        <div class="fs-4 fw-bold text-forest-green mb-3">$25 <span class="fs-6 text-muted fw-normal">/ hora</span></div>
-                        <a th:href="@{/levels/avanzado(lang=${targetLanguage})}" class="btn btn-sm btn-wse-outline w-100 mb-2">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Ver plan de estudios' : 'View Level Curriculum'}">Ver plan de estudios</span>
-                        </a>
-                        <a th:href="@{/contact(lang=${targetLanguage},reason='Elegir nivel - Avanzado')}" class="btn btn-sm btn-wse-primary w-100">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Elegir Nivel' : 'Select Tier'}">Elegir Nivel</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 4: Conversacional (C2 & Temas Reales) -->
-            <div class="col-md-6 col-lg-3">
-                <div class="wse-card p-4 h-100 d-flex flex-column justify-content-between bg-white border-0">
-                    <div>
-                        <span class="badge bg-light text-forest-green fw-bold mb-2">C2 · Day-to-Day</span>
-                        <h3 class="h5 fw-bold text-woodland-dark mb-2"
-                            th:text="${targetLanguage == 'ENGLISH' ? 'Conversacional' : 'Conversational'}">Conversacional</h3>
-                        <p class="text-muted small mb-3"
-                           th:text="${targetLanguage == 'ENGLISH' ?
-                                   'Modismos, jerga cotidiana, noticias actuales y soltura natural sin esfuerzo.' :
-                                   'Colloquial expressions, idioms, cultural nuances, and effortless native-like dialogue.'}">
-                        </p>
-                    </div>
-                    <div>
-                        <div class="fs-4 fw-bold text-forest-green mb-3">$25 <span class="fs-6 text-muted fw-normal">/ hora</span></div>
-                        <a th:href="@{/levels/conversacional(lang=${targetLanguage})}" class="btn btn-sm btn-wse-outline w-100 mb-2">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Ver plan de estudios' : 'View Level Curriculum'}">Ver plan de estudios</span>
-                        </a>
-                        <a th:href="@{/contact(lang=${targetLanguage},reason='Elegir nivel - Conversacional')}" class="btn btn-sm btn-wse-primary w-100">
-                            <span th:text="${targetLanguage == 'ENGLISH' ? 'Elegir Nivel' : 'Select Tier'}">Elegir Nivel</span>
-                        </a>
-                    </div>
-                </div>
+            <div th:if="${#lists.isEmpty(packages)}" class="col-12">
+                <p class="text-center text-muted mb-0"
+                   th:text="${targetLanguage == 'ENGLISH' ? 'No hay planes disponibles en este momento.' : 'No lesson packages are currently available.'}">
+                    No lesson packages are currently available.
+                </p>
             </div>
         </div>
     </div>
@@ -343,7 +287,7 @@
 <!-- ======================================================== -->
 <!-- 5. GROUP CLASSES CALLOUT SECTION (Restored)              -->
 <!-- ======================================================== -->
-<section class="py-5 bg-white border-bottom">
+<section class="py-5 bg-white border-bottom" th:if="${groupPackage != null}">
     <div class="container px-3">
         <div class="wse-card p-4 p-md-5 bg-white border border-2 border-success-subtle shadow-sm">
             <div class="row align-items-center g-4">
@@ -355,23 +299,24 @@
                             </span>
                         <span class="text-forest-green fw-bold small"
                               th:text="${targetLanguage == 'ENGLISH' ? 'Grupos reducidos de 3 a 5 estudiantes' : 'Small groups of 3-5 students'}">
-                                Grupos reducidos de 3 a 5 estudiantes
-                            </span>
+                            Grupos reducidos de 3 a 5 estudiantes
+                        </span>
                     </div>
-                    <h3 class="h3 fw-bold text-woodland-dark mb-2"
-                        th:text="${targetLanguage == 'ENGLISH' ? '¿Prefieres aprender en grupo? Talleres Semanales Reducidos' : 'Prefer learning with others? Small Group Workshops'}">
-                        ¿Prefieres aprender en grupo?
+                    <h3 class="h3 fw-bold text-woodland-dark mb-2" th:text="${groupPackage.title}">
+                        Small Group Workshops
                     </h3>
                     <p class="text-muted mb-0"
-                       th:text="${targetLanguage == 'ENGLISH' ?
-                               'Aprende junto a compañeros de tu mismo nivel a un precio más accesible. Practicamos dinámicas conversacionales interactivas, debates y tareas grupales auténticas.' :
-                               'Learn alongside peers at your exact level at a reduced rate. Enjoy interactive speaking dynamics, debates, and collaborative communication tasks.'}">
+                       th:text="${groupPackage.description}">
+                        Learn alongside peers in small groups.
                     </p>
                 </div>
 
                 <div class="col-lg-4 text-lg-end text-center">
                     <div class="mb-3">
-                        <span class="display-5 fw-bold text-forest-green">$15</span>
+                        <span class="display-5 fw-bold text-forest-green"
+                              th:text="${'€' + #numbers.formatDecimal(groupPackage.hourlyRate, 1, 2)}">
+                            €15.00
+                        </span>
                         <span class="text-muted fs-6" th:text="${targetLanguage == 'ENGLISH' ? '/ hora por alumno' : '/ hr per student'}">/ hora por alumno</span>
                         <div class="small text-muted" th:text="${targetLanguage == 'ENGLISH' ? 'Ahorras un 40% vs. clases privadas' : 'Save 40% vs. 1-on-1 private lessons'}">Ahorras un 40% vs. privadas</div>
                     </div>
@@ -407,9 +352,24 @@
 
             <!-- Value checkmarks -->
             <div class="d-flex justify-content-center flex-wrap gap-4 text-muted small mb-4">
-                <span><i class="bi bi-check-circle-fill text-forest-green me-1"></i>Diagnóstico de nivel inicial</span>
-                <span><i class="bi bi-check-circle-fill text-forest-green me-1"></i>Sin contratos ni permanencias</span>
-                <span><i class="bi bi-check-circle-fill text-forest-green me-1"></i>Respuesta en menos de 24h</span>
+                <span>
+                    <i class="bi bi-check-circle-fill text-forest-green me-1"></i>
+                    <span th:text="${targetLanguage == 'ENGLISH' ? 'Diagnóstico de nivel inicial' : 'Initial level assessment'}">
+                        Initial level assessment
+                    </span>
+                </span>
+                <span>
+                    <i class="bi bi-check-circle-fill text-forest-green me-1"></i>
+                    <span th:text="${targetLanguage == 'ENGLISH' ? 'Sin contratos ni permanencias' : 'No contracts or commitments'}">
+                        No contracts or commitments
+                    </span>
+                </span>
+                <span>
+                    <i class="bi bi-check-circle-fill text-forest-green me-1"></i>
+                    <span th:text="${targetLanguage == 'ENGLISH' ? 'Respuesta en menos de 24h' : 'Response within 24 hours'}">
+                        Response within 24 hours
+                    </span>
+                </span>
             </div>
 
             <a th:href="@{/contact(lang=${targetLanguage},reason='Reserva de clases')}" class="btn btn-wse-primary px-5 py-3 fs-5 shadow-sm">

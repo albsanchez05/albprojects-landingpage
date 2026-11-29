@@ -55,7 +55,12 @@ $env:APP_ADMIN_PASSWORD = "use-a-strong-local-password"
 
 The public site is available at `http://localhost:8080`. The protected admin
 dashboard is available at `http://localhost:8080/admin/inquiries` and requires
-the configured admin credentials.
+the configured admin credentials. Database schema changes are applied
+automatically by Flyway when the application starts.
+
+For a fresh local database, Flyway creates the tables and sample lesson
+packages. For an existing database, the initial migration is baselined and
+the compatibility migration adds the catalog fields without deleting data.
 
 ## Endpoint Summary
 

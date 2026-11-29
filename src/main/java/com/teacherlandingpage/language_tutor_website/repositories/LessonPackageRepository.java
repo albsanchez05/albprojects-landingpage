@@ -6,5 +6,13 @@ import java.util.List;
 
 public interface LessonPackageRepository extends JpaRepository<LessonPackage, Long>
 {
-    List<LessonPackage> findByTargetLanguage(String targetLanguage);
+    List<LessonPackage> findByTargetLanguageAndGroupClassOrderByIdAsc(
+        String targetLanguage,
+        boolean groupClass
+    );
+
+    LessonPackage findFirstByTargetLanguageAndGroupClassOrderByIdAsc(
+        String targetLanguage,
+        boolean groupClass
+    );
 }
