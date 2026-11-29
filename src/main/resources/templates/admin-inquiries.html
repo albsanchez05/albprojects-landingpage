@@ -62,6 +62,7 @@
                         <th scope="col" class="py-3">Contact Info</th>
                         <th scope="col" class="py-3">Course</th>
                         <th scope="col" class="pe-3 py-3">Message / Goals</th>
+                        <th scope="col" class="pe-3 py-3">Actions</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -79,6 +80,15 @@
                         </td>
                         <td class="pe-3" style="max-width: 300px;">
                             <p class="mb-0 text-break text-secondary" th:text="${inquiry.message}">Sample message text...</p>
+                        </td>
+                        <td class="pe-3">
+                            <form th:action="@{/admin/inquiries/{id}/delete(id=${inquiry.id})}" method="post">
+                                <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Delete this inquiry permanently?');">
+                                    Delete
+                                </button>
+                            </form>
                         </td>
                     </tr>
                     </tbody>

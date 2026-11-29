@@ -65,6 +65,18 @@
                     <!-- Hidden field: Stores clicked button origin -->
                     <input type="hidden" th:field="*{inquiryReason}" />
 
+                    <!-- Honeypot: legitimate users should never fill this field -->
+                    <div class="d-none" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" th:field="*{website}" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="alert alert-danger" role="alert"
+                         th:if="${#fields.hasGlobalErrors()}"
+                         th:errors="*{global}">
+                        Unable to process this request.
+                    </div>
+
                     <!-- Dynamic Visual Reason Badge -->
                     <div class="mb-4 text-center" th:if="${inquiry.inquiryReason != null and inquiry.inquiryReason != 'Contactar'}">
                             <span class="badge bg-light text-forest-green border py-2 px-3 rounded-pill fw-semibold">
@@ -82,6 +94,8 @@
                                class="form-control form-control-lg fs-6"
                                id="studentName"
                                th:field="*{studentName}"
+                               maxlength="100"
+                               autocomplete="name"
                                th:placeholder="${placeholderName}"
                                th:classappend="${#fields.hasErrors('studentName')} ? 'is-invalid' : ''">
                         <div class="invalid-feedback" th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}">
@@ -98,6 +112,8 @@
                                class="form-control form-control-lg fs-6"
                                id="email"
                                th:field="*{email}"
+                               maxlength="254"
+                               autocomplete="email"
                                placeholder="tu-correo@ejemplo.com"
                                th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
                         <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">
@@ -114,6 +130,8 @@
                                class="form-control form-control-lg fs-6"
                                id="phoneNumber"
                                th:field="*{phoneNumber}"
+                               maxlength="30"
+                               autocomplete="tel"
                                th:placeholder="${placeholderPhone}"
                                th:classappend="${#fields.hasErrors('phoneNumber')} ? 'is-invalid' : ''">
                         <div class="invalid-feedback" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}">
@@ -141,10 +159,32 @@
                                   id="message"
                                   rows="4"
                                   th:field="*{message}"
+                                  minlength="10"
+                                  maxlength="2000"
+                                  autocomplete="off"
                                   th:placeholder="${placeholderMessage}"
                                   th:classappend="${#fields.hasErrors('message')} ? 'is-invalid' : ''"></textarea>
                         <div class="invalid-feedback" th:if="${#fields.hasErrors('message')}" th:errors="*{message}">
                             Por favor ingresa un mensaje de al menos 10 caracteres
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="privacyConsent"
+                               th:field="*{privacyConsent}"
+                               th:classappend="${#fields.hasErrors('privacyConsent')} ? 'is-invalid' : ''">
+                        <label class="form-check-label small text-muted" for="privacyConsent"
+                               th:text="${isEnglishCourse ?
+                               'Acepto que mis datos se utilicen para responder a esta consulta y se conserven durante un máximo de ' + retentionDays + ' días.' :
+                               'I consent to my data being used to answer this inquiry and retained for up to ' + retentionDays + ' days.'}">
+                            I consent to the privacy notice.
+                        </label>
+                        <div class="invalid-feedback d-block"
+                             th:if="${#fields.hasErrors('privacyConsent')}"
+                             th:errors="*{privacyConsent}">
+                            Please accept the privacy notice.
                         </div>
                     </div>
 
@@ -162,7 +202,11 @@
 
             <!-- Peace-of-Mind Assurance Bullets -->
             <div class="d-flex justify-content-center flex-wrap gap-4 text-muted small mt-4 text-center">
-                <span><i class="bi bi-shield-check text-forest-green me-1"></i>Tus datos están 100% seguros</span>
+                <span><i class="bi bi-shield-check text-forest-green me-1"></i>
+                    <span th:text="${isEnglishCourse ? 'Tratamos tus datos de forma responsable' : 'Your data is handled responsibly'}">
+                        Your data is handled responsibly
+                    </span>
+                </span>
                 <span><i class="bi bi-clock-history text-forest-green me-1"></i>Respuesta en menos de 24h</span>
                 <span><i class="bi bi-x-circle text-forest-green me-1"></i>Sin permanencia ni costes ocultos</span>
             </div>

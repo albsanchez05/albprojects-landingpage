@@ -149,7 +149,8 @@ class WebsiteMvcTests
                 .param("targetLanguage", "ENGLISH")
                 .param("phoneNumber", "+34 600 000 000")
                 .param("message", "I would like to improve my conversation skills.")
-                .param("inquiryReason", "English Beginner"))
+                .param("inquiryReason", "English Beginner")
+                .param("privacyConsent", "true"))
             .andExpect(status().is3xxRedirection())
             .andExpect(redirectedUrl("/contact?lang=ENGLISH"));
 

@@ -3,19 +3,33 @@ package com.teacherlandingpage.language_tutor_website.controllers;
 import com.teacherlandingpage.language_tutor_website.models.ContactInquiry;
 import com.teacherlandingpage.language_tutor_website.repositories.ContactInquiryRepository;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 
 @Controller
 public class ContactController {
 
     private final ContactInquiryRepository contactInquiryRepository;
+    private final int retentionDays;
 
-    public ContactController(ContactInquiryRepository contactInquiryRepository) {
+    public ContactController(
+            ContactInquiryRepository contactInquiryRepository,
+            @Value("${app.inquiries.retention-days:365}") int retentionDays
+    ) {
         this.contactInquiryRepository = contactInquiryRepository;
+        this.retentionDays = retentionDays;
+    }
+
+    @InitBinder("inquiry")
+    void trimInquiryFields(WebDataBinder binder)
+    {
+        binder.registerCustomEditor(String.class, new StringTrimmerEditor(true));
     }
 
     @GetMapping("/contact")
@@ -58,6 +72,7 @@ public class ContactController {
                 "Cuéntame un poco sobre tu nivel actual, objetivos y disponibilidad de horarios..." :
                 "Tell me a bit about your current level, goals, and preferred learning schedule...");
         model.addAttribute("submitBtnText", isEnglishCourse ? "Enviar Consulta" : "Send Inquiry");
+        model.addAttribute("retentionDays", retentionDays);
 
         return "contact";
     }
@@ -72,6 +87,10 @@ public class ContactController {
         // Fallback to English if the target language is not set or invalid
         String targetLang = (inquiry.getTargetLanguage() != null && inquiry.getTargetLanguage().equalsIgnoreCase("SPANISH")) ? "SPANISH" : "ENGLISH";
         inquiry.setTargetLanguage(targetLang);
+
+        if (inquiry.getWebsite() != null && !inquiry.getWebsite().isBlank()) {
+            bindingResult.reject("spam", "Unable to process this request / No se pudo procesar la solicitud");
+        }
 
         // If the reason is not set, default to "Contactar"
         if (inquiry.getInquiryReason() == null || inquiry.getInquiryReason().isBlank()) {

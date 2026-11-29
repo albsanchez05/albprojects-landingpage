@@ -4,6 +4,8 @@ import com.teacherlandingpage.language_tutor_website.repositories.ContactInquiry
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
@@ -29,5 +31,12 @@ public class AdminController
         model.addAttribute("inquiries", contactInquiryRepository.findAllByOrderByCreateAtDesc());
         model.addAttribute( "totalInquiries", contactInquiryRepository.count() );
         return "admin-inquiries";
+    }
+
+    @PostMapping("/inquiries/{id}/delete")
+    public String deleteInquiry(@PathVariable Long id)
+    {
+        contactInquiryRepository.deleteById(id);
+        return "redirect:/admin/inquiries";
     }
 }

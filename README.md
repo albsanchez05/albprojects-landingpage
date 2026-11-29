@@ -62,6 +62,11 @@ For a fresh local database, Flyway creates the tables and sample lesson
 packages. For an existing database, the initial migration is baselined and
 the compatibility migration adds the catalog fields without deleting data.
 
+Contact inquiries require explicit privacy consent, are automatically removed
+after the configured retention period (365 days by default), and can be
+deleted manually from the authenticated admin dashboard. To change the
+retention period, set `APP_INQUIRY_RETENTION_DAYS`.
+
 ## Endpoint Summary
 
 - GET / : Root portal with language selection

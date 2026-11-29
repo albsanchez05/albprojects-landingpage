@@ -9,4 +9,6 @@ public interface ContactInquiryRepository extends JpaRepository<ContactInquiry, 
 {
     // Fetch all inquiries ordered by submission date in descending order
     List<ContactInquiry> findAllByOrderByCreateAtDesc();
+
+    long deleteByCreateAtBefore(java.time.LocalDateTime cutoff);
 }

@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.AssertTrue;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -30,16 +31,22 @@ public class ContactInquiry
 
     @NotBlank(message = "Please enter your email address / Por favor ingresa tu correo")
     @Email(message = "Please enter a valid email address / Ingresa un correo válido")
+    @Size(max = 254, message = "Email address is too long / El correo es demasiado largo")
+    @Column(length = 254)
     private String email;
 
     @NotBlank(message = "Target language is required / El idioma objetivo es obligatorio")
+    @Pattern(regexp = "ENGLISH|SPANISH", message = "Please select a valid language / Selecciona un idioma válido")
+    @Column(length = 20)
     private String targetLanguage; // "ENGLISH" OR "SPANISH"
 
     @NotBlank(message = "Please enter your mobile/phone number / Por favor ingresa tu número de teléfono")
     @Pattern(
-        regexp = "^[0-9+ \\-()]+$",
-        message = "Phone number must contain only digits / El teléfono solo debe contener números"
+        regexp = "^(?=(?:.*\\d){7,})[0-9+ \\-()]+$",
+        message = "Please enter a valid phone number / Ingresa un teléfono válido"
     )
+    @Size(max = 30, message = "Phone number is too long / El teléfono es demasiado largo")
+    @Column(length = 30)
     private String phoneNumber;
 
     @NotBlank(message = "Please enter a short message / Por favor ingresa un mensaje corto")
@@ -48,17 +55,31 @@ public class ContactInquiry
     private String message;
 
     // Which button the user clicked
-    @Column(name = "inquiry_reason")
+    @Column(name = "inquiry_reason", length = 100)
+    @Size(max = 100, message = "Inquiry reason is too long / El motivo es demasiado largo")
     private String inquiryReason;
+
+    @Column(name = "privacy_consent", nullable = false)
+    @AssertTrue(message = "Please accept the privacy notice / Acepta el aviso de privacidad")
+    private boolean privacyConsent;
+
+    @Column(name = "privacy_consent_at")
+    private LocalDateTime privacyConsentAt;
 
     @Column( nullable = false, updatable = false )
     private LocalDateTime createAt;
+
+    @Transient
+    private String website;
 
     // Automatically set createAt before persisting
     @PrePersist
     private void onCreate()
     {
         createAt = LocalDateTime.now();
+        if (privacyConsent) {
+            privacyConsentAt = createAt;
+        }
     }
 
     // Custom constructor without id and createAt
