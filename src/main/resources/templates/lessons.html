@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <!-- Woodland Whisper Central Theme -->
-    <link rel="stylesheet" th:href="@{/css/wse-style.css}" href="/css/wse-style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
 </head>
 <body class="wse-section-bg">
 <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -91,12 +91,12 @@
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <span class="wse-badge"
-                                  th:text="${targetLanguage == 'ENGLISH' ? 'Profesor Certificado' : 'Certified Coach'}">
+                                  th:text="${targetLanguage == 'ENGLISH' ? 'Profesor Certificado' : 'Certified Instructor'}">
                                 Profesor Certificado
                             </span>
                             <span class="text-muted small">·</span>
                             <span class="text-muted small fw-semibold"
-                                  th:text="${targetLanguage == 'ENGLISH' ? 'Especialista en TBL' : 'TBL Specialist'}">
+                                  th:text="${targetLanguage == 'ENGLISH' ? 'Graduado en Lenguas Modernas | CELTA | TKT' : 'Modern Languages Graduate | CELTA | TKT'}">
                                 Especialista en TBL
                             </span>
                         </div>
@@ -126,7 +126,7 @@
                     <p class="text-muted fs-6 mb-4"
                        th:text="${targetLanguage == 'ENGLISH' ?
                            'Hola, soy Alberto. Mi objetivo no es que memorices listas de reglas aisladas, sino que uses el idioma en situaciones reales: simulaciones laborales, entrevistas, viajes y debates adaptados a tu propio ritmo.' :
-                           'Hi, I am Alberto. My teaching philosophy focuses on communicative autonomy. Together, we tackle authentic real life scenarios, work presentations, travel readiness, and natural dialogues tailored to your personal pace.'}">
+                           'Hi, I am Alberto. My teaching philosophy focuses on communicative autonomy. Together, we will work with authentic real life scenarios, work presentations, travel readiness, and natural dialogues on your own pace.'}">
                         Personal teaching message
                     </p>
 
@@ -311,10 +311,6 @@
                                 <i class="bi bi-people-fill me-1"></i>
                                 <span th:text="${targetLanguage == 'ENGLISH' ? '¡Opción económica!' : 'Budget-Friendly Option'}">Budget-Friendly Option</span>
                             </span>
-                        <span class="text-forest-green fw-bold small"
-                              th:text="${targetLanguage == 'ENGLISH' ? 'Grupos reducidos de 3 a 5 estudiantes' : 'Small groups of 3-5 students'}">
-                            Grupos reducidos de 3 a 5 estudiantes
-                        </span>
                     </div>
                     <h3 class="h3 fw-bold text-woodland-dark mb-2" th:text="${groupPackage.title}">
                         Small Group Workshops
@@ -364,7 +360,7 @@
             <p class="text-muted fs-6 mb-4 mx-auto" style="max-width: 550px;"
                th:text="${targetLanguage == 'ENGLISH' ?
                        'Cuéntame tus objetivos y diseñaremos un plan adaptado a ti.' :
-                       'Tell me about your goals and we will craft a plan tailored around you.'}">
+                       'Tell me about your goals and we will create a plan focused on your needs.'}">
             </p>
 
             <!-- Value checkmarks -->
@@ -401,7 +397,7 @@
 <!-- Footer -->
 <footer class="py-4 bg-white border-top text-center text-muted small">
     <div class="container">
-        <p class="mb-0">© 2026 Alberto Sánchez · Language Coaching</p>
+        <p class="mb-0">© 2026 Alberto Sánchez · Language Teacher</p>
     </div>
 </footer>
 
