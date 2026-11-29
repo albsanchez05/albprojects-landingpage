@@ -21,17 +21,13 @@ git clone https://github.com/albsanchez05/albprojects-landingpage.git
 
 ## Option 1: Run with Docker
 
-### 1. Create your local credentials
+## 1. Create your local credentials
 
-From the project folder, copy the example environment file:
+Choose the command matching your operating system and run it from your project root directory to generate your `.env` file:
 
-```powershell
-Copy-Item .env.example .env
-```
-
-Open `.env` and replace the placeholder values:
-
-```env
+### On macOS / Linux (Terminal / zsh / bash):
+```bash
+cat << 'EOF' > .env
 POSTGRES_USER=tutor_app
 POSTGRES_PASSWORD=your-database-password
 POSTGRES_DB=languagedb
@@ -39,9 +35,26 @@ APP_ADMIN_USERNAME=admin
 APP_ADMIN_PASSWORD=your-admin-password
 APP_SITE_URL=http://localhost:8080
 SERVER_SESSION_COOKIE_SECURE=false
+EOF
 ```
 
-Keep `.env` private. It contains passwords and is ignored by Git.
+### On Windows (PowerShell):
+```powershell
+@"
+POSTGRES_USER=tutor_app
+POSTGRES_PASSWORD=your-database-password
+POSTGRES_DB=languagedb
+APP_ADMIN_USERNAME=admin
+APP_ADMIN_PASSWORD=your-admin-password
+APP_SITE_URL=http://localhost:8080
+SERVER_SESSION_COOKIE_SECURE=false
+"@ | Out-File -FilePath .env -Encoding utf8
+```
+
+After creating the file, open `.env` to customize your passwords and credentials.
+
+> **Note:** Keep `.env` private. It contains sensitive credentials and passwords, and must never be committed to Git (ensure `.env` is listed in your `.gitignore`).
+
 
 ### 2. Start the website
 
