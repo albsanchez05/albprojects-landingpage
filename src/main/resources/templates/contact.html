@@ -5,6 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:text="${isEnglishCourse ? 'Contacto y disponibilidad de clases' : 'Contact & Lesson Availability'} + ' | Alberto Sánchez'">Contact | Alberto Sánchez</title>
+    <meta name="description"
+          th:content="${isEnglishCourse ? 'Contacta con Alberto Sánchez para consultar horarios y personalizar tus clases de inglés.' : 'Contact Alberto Sánchez to discuss Spanish lesson availability and customized learning plans.'}">
+    <link rel="canonical" th:href="${siteUrl + '/contact'}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" th:content="${isEnglishCourse ? 'Contacto y disponibilidad de clases' : 'Contact & Lesson Availability'}">
+    <meta property="og:description"
+          th:content="${isEnglishCourse ? 'Consulta horarios y personaliza tu plan de clases de inglés.' : 'Discuss schedule availability and customized Spanish lessons.'}">
     <!-- Bootstrap 5 & Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -12,6 +19,7 @@
     <link rel="stylesheet" th:href="@{/css/wse-style.css}" href="/css/wse-style.css">
 </head>
 <body class="wse-section-bg d-flex flex-column min-vh-100">
+<a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
 <!-- ======================================================== -->
 <!-- 1. TOP NAVBAR: CLEAN BACK LINK                           -->
@@ -51,12 +59,12 @@
 <!-- ======================================================== -->
 <!-- 3. MAIN CONTACT FORM CONTAINER                           -->
 <!-- ======================================================== -->
-<main class="container py-5 flex-grow-1">
+<main id="main-content" class="container py-5 flex-grow-1">
     <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-7">
 
             <!-- Success Alert Notification -->
-            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show shadow-sm rounded-4 mb-4 border-0" role="alert">
+            <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show shadow-sm rounded-4 mb-4 border-0" role="alert" aria-live="polite">
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-check-circle-fill fs-4 text-success"></i>
                     <div class="fw-semibold" th:text="${successMessage}">¡Mensaje enviado con éxito!</div>
@@ -67,7 +75,8 @@
             <!-- Form Card -->
             <div class="wse-card bg-white p-4 p-md-5 shadow-sm border-0">
 
-                <form th:action="@{/contact}" th:object="${inquiry}" method="post" novalidate>
+                <form th:action="@{/contact}" th:object="${inquiry}" method="post" novalidate
+                      th:attr="aria-describedby=${#fields.hasGlobalErrors() ? 'form-errors' : null}">
 
                     <!-- Hidden field: Stores clicked button origin -->
                     <input type="hidden" th:field="*{inquiryReason}" />
@@ -78,7 +87,7 @@
                         <input type="text" id="website" th:field="*{website}" tabindex="-1" autocomplete="off">
                     </div>
 
-                    <div class="alert alert-danger" role="alert"
+                    <div id="form-errors" class="alert alert-danger" role="alert"
                          th:if="${#fields.hasGlobalErrors()}"
                          th:errors="*{global}">
                         Unable to process this request.
@@ -103,6 +112,7 @@
                                id="studentName"
                                th:field="*{studentName}"
                                maxlength="100"
+                               aria-required="true"
                                autocomplete="name"
                                th:placeholder="${isEnglishCourse ? 'Ej. Juan Pérez' : 'e.g. Jane Doe'}"
                                th:classappend="${#fields.hasErrors('studentName')} ? 'is-invalid' : ''">
@@ -122,6 +132,7 @@
                                id="email"
                                th:field="*{email}"
                                maxlength="254"
+                               aria-required="true"
                                autocomplete="email"
                                placeholder="email@example.com"
                                th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''">
@@ -141,6 +152,7 @@
                                id="phoneNumber"
                                th:field="*{phoneNumber}"
                                maxlength="30"
+                               aria-required="true"
                                autocomplete="tel"
                                th:placeholder="${isEnglishCourse ? 'Ej. +34 600 000 000' : 'e.g. +1 555 123 4567'}"
                                th:classappend="${#fields.hasErrors('phoneNumber')} ? 'is-invalid' : ''">
@@ -155,7 +167,7 @@
                                th:text="${isEnglishCourse ? 'Idioma que quieres aprender' : 'Language You Want to Learn'}">
                             Language You Want to Learn
                         </label>
-                        <select class="form-select form-select-lg fs-6" id="targetLanguage" th:field="*{targetLanguage}">
+                        <select class="form-select form-select-lg fs-6" id="targetLanguage" th:field="*{targetLanguage}" aria-required="true">
                             <option value="ENGLISH"
                                     th:selected="${inquiry.targetLanguage == 'ENGLISH'}"
                                     th:text="${isEnglishCourse ? 'Inglés' : 'English'}">
@@ -181,6 +193,7 @@
                                   th:field="*{message}"
                                   minlength="10"
                                   maxlength="2000"
+                                  aria-required="true"
                                   autocomplete="off"
                                   th:placeholder="${isEnglishCourse ?
                                   'Cuéntame un poco sobre tu nivel actual, objetivos y disponibilidad...' :
@@ -196,6 +209,7 @@
                                type="checkbox"
                                id="privacyConsent"
                                th:field="*{privacyConsent}"
+                               aria-required="true"
                                th:classappend="${#fields.hasErrors('privacyConsent')} ? 'is-invalid' : ''">
                         <label class="form-check-label small text-muted" for="privacyConsent"
                                th:text="${isEnglishCourse ?

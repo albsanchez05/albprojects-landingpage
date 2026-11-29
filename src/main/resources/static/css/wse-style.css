@@ -20,6 +20,40 @@ body {
     background-color: var(--wse-light-bg, #F4F9F5) !important;
 }
 
+/* Keyboard navigation and motion preferences */
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #F4A261;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--wse-white);
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 2000;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--wse-woodland-dark);
+    color: var(--wse-white);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
 /* Color Utilities */
 .text-woodland-dark {
     color: var(--wse-woodland-dark) !important;

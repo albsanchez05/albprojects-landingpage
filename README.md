@@ -50,6 +50,7 @@ current PowerShell session:
 $env:SPRING_DATASOURCE_PASSWORD = "your-postgres-password"
 $env:APP_ADMIN_USERNAME = "admin"
 $env:APP_ADMIN_PASSWORD = "use-a-strong-local-password"
+$env:APP_SITE_URL = "http://localhost:8080"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -73,4 +74,6 @@ retention period, set `APP_INQUIRY_RETENTION_DAYS`.
 - GET /learn-english : Spanish view for English lessons
 - GET /learn-spanish : English view for Spanish lessons
 - GET/POST /contact : Student inquiry form
+- GET /sitemap.xml : Public-page sitemap for search engines
+- GET /robots.txt : Crawler access rules
 - GET /admin/inquiries : Admin inquiry table view
