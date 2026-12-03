@@ -1,6 +1,187 @@
-2026-11-30T07:43:09.044+01:00  WARN 15620 --- [language-tutor-website] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=9h34m36s239ms886µs400ns).
-2026-11-30T08:15:49.871+01:00  INFO 15620 --- [language-tutor-website] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-30T08:15:50.321+01:00  INFO 15620 --- [language-tutor-website] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
-2026-11-30T08:15:50.360+01:00  INFO 15620 --- [language-tutor-website] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-30T08:15:50.390+01:00  INFO 15620 --- [language-tutor-website] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-11-30T08:15:50.410+01:00  INFO 15620 --- [language-tutor-website] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-03T12:34:31.843+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : Starting LanguageTutorWebsiteApplication using Java 17.0.12 with PID 10236 (C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes started by aasanchez in C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage)
+2026-12-03T12:34:31.860+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T12:34:31.971+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03T12:34:31.972+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03T12:34:38.599+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T12:34:38.972+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 307 ms. Found 2 JPA repository interfaces.
+2026-12-03T12:34:42.173+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-03T12:34:42.217+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T12:34:42.219+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-03T12:34:42.362+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 10389 ms
+2026-12-03T12:34:43.376+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T12:34:44.132+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2eb67051
+2026-12-03T12:34:44.136+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T12:34:44.187+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/languagedb (PostgreSQL 18.3)
+2026-12-03T12:34:44.403+01:00  WARN 10236 --- [language-tutor-website] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'flywayInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/flyway/autoconfigure/FlywayAutoConfiguration$FlywayConfiguration.class]: Found more than one migration with version 3
+Offenders:
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__ensure_private_catalog.sql (SQL)
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__add_inquiry_privacy_fields.sql (SQL)
+2026-12-03T12:34:44.407+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-03T12:34:44.692+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-03T12:34:44.700+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-12-03T12:34:44.742+01:00  INFO 10236 --- [language-tutor-website] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-12-03T12:34:44.811+01:00 ERROR 10236 --- [language-tutor-website] [restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'flywayInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/flyway/autoconfigure/FlywayAutoConfiguration$FlywayConfiguration.class]: Found more than one migration with version 3
+Offenders:
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__ensure_private_catalog.sql (SQL)
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__add_inquiry_privacy_fields.sql (SQL)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:322) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.9.jar:7.0.9]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.9.jar:7.0.9]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.1.1.jar:4.1.1]
+	at com.teacherlandingpage.language_tutor_website.LanguageTutorWebsiteApplication.main(LanguageTutorWebsiteApplication.java:12) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.1.1.jar:4.1.1]
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/flyway/autoconfigure/FlywayAutoConfiguration$FlywayConfiguration.class]: Found more than one migration with version 3
+Offenders:
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__ensure_private_catalog.sql (SQL)
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__add_inquiry_privacy_fields.sql (SQL)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1815) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:309) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 15 common frames omitted
+Caused by: org.flywaydb.core.api.FlywayException: Found more than one migration with version 3
+Offenders:
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__ensure_private_catalog.sql (SQL)
+-> C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes\db\migration\V3__add_inquiry_privacy_fields.sql (SQL)
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.checkForIncompatibilities(CompositeMigrationResolver.java:94) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.doFindAvailableMigrations(CompositeMigrationResolver.java:127) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.resolveMigrations(CompositeMigrationResolver.java:114) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.resolveMigrations(CompositeMigrationResolver.java:120) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.internal.info.MigrationInfoServiceImpl.refresh(MigrationInfoServiceImpl.java:86) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.internal.command.DbValidate.lambda$validate$0(DbValidate.java:112) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.internal.command.DbValidate.validate(DbValidate.java:105) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.Flyway.doValidate(Flyway.java:495) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.Flyway.lambda$migrate$3(Flyway.java:185) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:236) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:120) ~[flyway-core-12.4.0.jar:na]
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:181) ~[flyway-core-12.4.0.jar:na]
+	at org.springframework.boot.flyway.autoconfigure.FlywayMigrationInitializer.afterPropertiesSet(FlywayMigrationInitializer.java:67) ~[spring-boot-flyway-4.1.1.jar:4.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1862) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1811) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 22 common frames omitted
+
+2026-12-03T13:01:15.562+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : Starting LanguageTutorWebsiteApplication using Java 17.0.12 with PID 38736 (C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes started by aasanchez in C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage)
+2026-12-03T13:01:15.568+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T13:01:15.677+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03T13:01:15.678+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03T13:01:17.231+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T13:01:17.335+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 85 ms. Found 2 JPA repository interfaces.
+2026-12-03T13:01:18.768+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-03T13:01:18.794+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T13:01:18.796+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-03T13:01:18.870+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3191 ms
+2026-12-03T13:01:19.267+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T13:01:19.688+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@122c6b50
+2026-12-03T13:01:19.690+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T13:01:19.721+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/languagedb (PostgreSQL 18.3)
+2026-12-03T13:01:19.862+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-03T13:01:19.867+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.054s)
+2026-12-03T13:01:19.990+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" with baseline ...
+2026-12-03T13:01:20.236+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbBaseline     : Successfully baselined schema with version: 1
+2026-12-03T13:01:20.275+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
+2026-12-03T13:01:20.292+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - complete existing catalog"
+2026-12-03T13:01:20.336+01:00  WARN 38736 --- [language-tutor-website] [restartedMain] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: la colonne « level_code » de la relation « lesson_packages » existe déjà, poursuite du traitement (SQL State: 42701 - Error Code: 0)
+2026-12-03T13:01:20.338+01:00  WARN 38736 --- [language-tutor-website] [restartedMain] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: la colonne « group_class » de la relation « lesson_packages » existe déjà, poursuite du traitement (SQL State: 42701 - Error Code: 0)
+2026-12-03T13:01:20.341+01:00  WARN 38736 --- [language-tutor-website] [restartedMain] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: la colonne « inquiry_reason » de la relation « contact_inquiries » existe déjà, poursuite du traitement (SQL State: 42701 - Error Code: 0)
+2026-12-03T13:01:20.400+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - add inquiry privacy fields"
+2026-12-03T13:01:20.403+01:00  WARN 38736 --- [language-tutor-website] [restartedMain] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: la colonne « privacy_consent » de la relation « contact_inquiries » existe déjà, poursuite du traitement (SQL State: 42701 - Error Code: 0)
+2026-12-03T13:01:20.404+01:00  WARN 38736 --- [language-tutor-website] [restartedMain] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: la colonne « privacy_consent_at » de la relation « contact_inquiries » existe déjà, poursuite du traitement (SQL State: 42701 - Error Code: 0)
+2026-12-03T13:01:20.436+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v3 (execution time 00:00.107s)
+2026-12-03T13:01:20.677+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03T13:01:20.876+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-03T13:01:21.657+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T13:01:21.933+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/languagedb]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: languagedb/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03T13:01:35.600+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T13:01:36.894+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T13:01:37.288+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03T13:01:42.699+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-03T13:01:45.939+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-12-03T13:01:48.607+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-03T13:01:48.879+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-03T13:01:48.911+01:00  INFO 38736 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : Started LanguageTutorWebsiteApplication in 33.933 seconds (process running for 34.792)
+2026-12-03T13:01:57.035+01:00  INFO 38736 --- [language-tutor-website] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T13:01:57.036+01:00  INFO 38736 --- [language-tutor-website] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T13:01:57.041+01:00  INFO 38736 --- [language-tutor-website] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2026-12-03T14:38:01.129+01:00  INFO 38736 --- [language-tutor-website] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-03T14:38:01.929+01:00  INFO 38736 --- [language-tutor-website] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-03T14:38:02.170+01:00  INFO 38736 --- [language-tutor-website] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T14:38:02.457+01:00  INFO 38736 --- [language-tutor-website] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-03T14:38:02.577+01:00  INFO 38736 --- [language-tutor-website] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-03T14:39:39.191+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : Starting LanguageTutorWebsiteApplication using Java 17.0.12 with PID 15828 (C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage\target\classes started by aasanchez in C:\Users\aasanchez\OneDrive - Sopra Steria\Documents\PROJETS\albprojects-landingpage)
+2026-12-03T14:39:39.204+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T14:39:39.312+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03T14:39:39.314+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03T14:39:41.059+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T14:39:41.217+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 132 ms. Found 2 JPA repository interfaces.
+2026-12-03T14:39:42.952+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-12-03T14:39:42.997+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T14:39:42.998+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-03T14:39:43.134+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3818 ms
+2026-12-03T14:39:43.837+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T14:39:44.434+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5dc77f6c
+2026-12-03T14:39:44.436+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T14:39:44.480+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/languagedb (PostgreSQL 18.3)
+2026-12-03T14:39:44.691+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.095s)
+2026-12-03T14:39:44.876+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 3
+2026-12-03T14:39:44.888+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-03T14:39:45.167+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03T14:39:45.379+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-03T14:39:46.633+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T14:39:46.874+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/languagedb]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: languagedb/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03T14:39:48.804+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T14:39:49.005+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T14:39:49.176+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03T14:39:49.906+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-03T14:39:50.339+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-12-03T14:39:51.322+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-03T14:39:51.465+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-12-03T14:39:51.492+01:00  INFO 15828 --- [language-tutor-website] [restartedMain] c.t.l.LanguageTutorWebsiteApplication    : Started LanguageTutorWebsiteApplication in 13.366 seconds (process running for 15.028)
+2026-12-03T14:40:01.001+01:00  INFO 15828 --- [language-tutor-website] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T14:40:01.006+01:00  INFO 15828 --- [language-tutor-website] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T14:40:01.033+01:00  INFO 15828 --- [language-tutor-website] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 13 ms
+2026-12-03T14:56:17.392+01:00  INFO 15828 --- [language-tutor-website] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-03T14:56:17.890+01:00  INFO 15828 --- [language-tutor-website] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-03T14:56:17.961+01:00  INFO 15828 --- [language-tutor-website] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T14:56:18.047+01:00  INFO 15828 --- [language-tutor-website] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-03T14:56:18.099+01:00  INFO 15828 --- [language-tutor-website] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
