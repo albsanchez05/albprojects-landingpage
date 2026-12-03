@@ -122,6 +122,80 @@ body {
     display: inline-block;
 }
 
+/* Student rating marquee */
+.ratings-viewport {
+    overflow: hidden;
+    width: 100%;
+    padding: 0.5rem 0 1rem;
+    border-radius: 18px;
+}
+
+.ratings-marquee {
+    display: flex;
+    width: max-content;
+    animation: ratings-scroll 36s linear infinite;
+}
+
+.ratings-viewport:hover .ratings-marquee,
+.ratings-viewport:focus-within .ratings-marquee,
+.ratings-carousel.is-temporarily-paused .ratings-marquee,
+.ratings-carousel.is-paused .ratings-marquee {
+    animation-play-state: paused;
+}
+
+.ratings-carousel.is-manual .ratings-marquee {
+    animation: none;
+    transition: transform 0.35s ease;
+}
+
+.ratings-track {
+    display: flex;
+    flex-shrink: 0;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.rating-slide {
+    flex: 0 0 min(82vw, 360px);
+}
+
+.rating-avatar {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.rating-avatar-sm {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.ratings-controls .btn {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.65rem !important;
+}
+
+@keyframes ratings-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ratings-marquee,
+    .ratings-carousel.is-manual .ratings-marquee {
+        animation: none;
+        transform: none;
+        transition: none;
+    }
+}
+
 /* Primary Pill Button */
 .btn-wse-primary {
     background-color: var(--wse-forest-green) !important;

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+    <title>Generic gold student avatar</title>
+    <circle cx="80" cy="80" r="80" fill="#FFF1C7"/>
+    <circle cx="80" cy="60" r="28" fill="#A66A00"/>
+    <path d="M30 142c5-29 24-44 50-44s45 15 50 44" fill="#A66A00"/>
+</svg>

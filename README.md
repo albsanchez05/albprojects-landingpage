@@ -2,6 +2,8 @@
 
 A Spring Boot website for personalized English and Spanish lessons.
 
+The website includes bilingual lesson pages, a contact form, and a student testimonials feature. Students can share a rating and optional display name, while testimonials are reviewed by an administrator before publication. Approved five-star testimonials appear only on the matching English or Spanish lesson page.
+
 ## What you need
 
 - Java 17
@@ -119,8 +121,10 @@ Flyway applies database migrations automatically when the application starts.
 | English lessons | <http://localhost:8080/learn-english> |
 | Spanish lessons | <http://localhost:8080/learn-spanish> |
 | Contact form | <http://localhost:8080/contact> |
+| Submit a testimonial | <http://localhost:8080/rate> |
 | Methodology | <http://localhost:8080/methodology> |
 | Admin dashboard | <http://localhost:8080/admin/inquiries> |
+| Manage testimonials | <http://localhost:8080/admin/ratings> |
 | Health check | <http://localhost:8080/actuator/health> |
 
 `/learn-english` displays a Spanish interface for people learning English.

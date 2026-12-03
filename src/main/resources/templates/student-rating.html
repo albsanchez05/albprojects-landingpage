@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:lang="${isEnglishCourse ? 'es' : 'en'}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" th:href="@{/favicon.png}">
+    <title th:text="${isEnglishCourse ? 'Comparte tu experiencia' : 'Share Your Experience'} + ' | Alberto Sánchez'">
+        Share Your Experience | Alberto Sánchez
+    </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="wse-section-bg d-flex flex-column min-vh-100">
+<a class="skip-link" href="#main-content"
+   th:text="${isEnglishCourse ? 'Saltar al contenido principal' : 'Skip to main content'}">
+    Skip to main content
+</a>
+
+<nav class="navbar navbar-dark wse-navbar-dark shadow-sm">
+    <div class="container">
+        <a class="navbar-brand text-white fw-bold"
+           th:href="${isEnglishCourse ? '/learn-english' : '/learn-spanish'}">
+            <i class="bi bi-chat-heart-fill me-2"></i>
+            <span th:text="${isEnglishCourse ? 'Volver a clases' : 'Back to Lessons'}">Back to Lessons</span>
+        </a>
+    </div>
+</nav>
+
+<main id="main-content" class="container py-5 px-3">
+    <section class="wse-card bg-white p-4 p-md-5 shadow-sm border-0 mx-auto" style="max-width: 760px;">
+        <div class="text-center mb-4">
+            <span class="wse-badge mb-3 d-inline-block"
+                  th:text="${isEnglishCourse ? 'Tu opinión' : 'Your Feedback'}">
+                Your Feedback
+            </span>
+            <h1 class="h2 fw-bold text-woodland-dark mb-3"
+                th:text="${isEnglishCourse ? 'Comparte tu experiencia de aprendizaje' : 'Share Your Learning Experience'}">
+                Share Your Learning Experience
+            </h1>
+            <p class="text-muted mb-0"
+               th:text="${isEnglishCourse ? 'Tu comentario será revisado antes de aparecer en la página.' : 'Your testimonial will be reviewed before it appears on the website.'}">
+                Your testimonial will be reviewed before it appears on the website.
+            </p>
+        </div>
+
+        <div th:if="${submitted}" class="alert alert-success" role="status">
+            <span th:text="${isEnglishCourse ? 'Gracias por compartir tu experiencia. La revisaremos antes de publicarla.' : 'Thank you for sharing your experience. We will review it before publishing.'}">
+                Thank you for sharing your experience. We will review it before publishing.
+            </span>
+        </div>
+
+        <form th:action="@{/rate}" th:object="${submission}" method="post">
+            <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
+                <p class="mb-0" th:each="error : ${#fields.globalErrors()}" th:text="${error}">
+                    Unable to process this request.
+                </p>
+            </div>
+
+            <div class="mb-3">
+                <label for="displayName" class="form-label fw-semibold"
+                       th:text="${isEnglishCourse ? 'Nombre visible' : 'Display Name'}">
+                    Display Name
+                </label>
+                <input id="displayName" type="text" th:field="*{displayName}" class="form-control"
+                       maxlength="100" required
+                       th:placeholder="${isEnglishCourse ? 'Ej. Ana o Anónimo' : 'e.g. Ana or Anonymous'}">
+                <div class="text-danger small" th:if="${#fields.hasErrors('displayName')}" th:errors="*{displayName}"></div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="targetLanguage" class="form-label fw-semibold"
+                           th:text="${isEnglishCourse ? 'Idioma de las clases' : 'Lesson Language'}">
+                        Lesson Language
+                    </label>
+                    <select id="targetLanguage" th:field="*{targetLanguage}" class="form-select" required>
+                        <option value="ENGLISH"
+                                th:text="${isEnglishCourse ? 'Inglés' : 'English'}">English</option>
+                        <option value="SPANISH"
+                                th:text="${isEnglishCourse ? 'Español' : 'Spanish'}">Spanish</option>
+                    </select>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('targetLanguage')}" th:errors="*{targetLanguage}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label for="rating" class="form-label fw-semibold"
+                           th:text="${isEnglishCourse ? 'Valoración' : 'Rating'}">
+                        Rating
+                    </label>
+                    <input id="rating" type="number" th:field="*{rating}" class="form-control"
+                           min="0" max="5" step="0.01" required>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('rating')}" th:errors="*{rating}"></div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="photoKey" class="form-label fw-semibold"
+                       th:text="${isEnglishCourse ? 'Imagen genérica' : 'Generic Photo'}">
+                    Generic Photo
+                </label>
+                <select id="photoKey" th:field="*{photoKey}" class="form-select">
+                    <option th:each="photoKey : ${photoOptions}"
+                            th:value="${photoKey}"
+                            th:text="${#strings.capitalize(photoKey)}">
+                        Default
+                    </option>
+                </select>
+                <div class="text-danger small" th:if="${#fields.hasErrors('photoKey')}" th:errors="*{photoKey}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="comment" class="form-label fw-semibold"
+                       th:text="${isEnglishCourse ? 'Tu comentario' : 'Your Testimonial'}">
+                    Your Testimonial
+                </label>
+                <textarea id="comment" th:field="*{comment}" class="form-control" rows="5"
+                          maxlength="1000" required
+                          th:placeholder="${isEnglishCourse ? 'Cuéntanos cómo fue tu experiencia...' : 'Tell us about your experience...'}"></textarea>
+                <div class="text-danger small" th:if="${#fields.hasErrors('comment')}" th:errors="*{comment}"></div>
+            </div>
+
+            <div class="visually-hidden" aria-hidden="true">
+                <label for="website">Website</label>
+                <input id="website" type="text" th:field="*{website}" tabindex="-1"
+                       autocomplete="off">
+            </div>
+
+            <div class="form-check mb-4">
+                <input id="publicationConsent" type="checkbox" th:field="*{publicationConsent}"
+                       class="form-check-input" required>
+                <label for="publicationConsent" class="form-check-label"
+                       th:text="${isEnglishCourse ? 'Doy permiso para publicar mi comentario con este nombre visible.' : 'I give permission to publish my testimonial with this display name.'}">
+                    I give permission to publish my testimonial with this display name.
+                </label>
+                <div class="text-danger small" th:if="${#fields.hasErrors('publicationConsent')}" th:errors="*{publicationConsent}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-wse-primary w-100">
+                <i class="bi bi-send-fill me-2"></i>
+                <span th:text="${isEnglishCourse ? 'Enviar valoración' : 'Submit Rating'}">Submit Rating</span>
+            </button>
+        </form>
+    </section>
+</main>
+
+<footer class="py-4 bg-white border-top text-center text-muted small">
+    <div class="container">
+        <p class="mb-0">© 2026 Alberto Sánchez · Language Teacher</p>
+    </div>
+</footer>
+</body>
+</html>

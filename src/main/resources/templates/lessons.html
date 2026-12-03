@@ -345,7 +345,121 @@
 </section>
 
 <!-- ======================================================== -->
-<!-- 6. INVITATION CARD  -->
+<!-- 6. STUDENT RATINGS                                      -->
+<!-- ======================================================== -->
+<section class="ratings-carousel py-5 bg-white border-bottom"
+         data-ratings-carousel
+         aria-labelledby="student-ratings-heading"
+         th:if="${not #lists.isEmpty(studentRatings)}">
+    <div class="container px-3">
+        <div class="text-center mb-4">
+            <span class="wse-badge mb-2 d-inline-block"
+                  th:text="${targetLanguage == 'ENGLISH' ? 'Opiniones de estudiantes' : 'Student Testimonials'}">
+                Student Testimonials
+            </span>
+            <h2 id="student-ratings-heading" class="h2 fw-bold text-woodland-dark mb-2"
+                th:text="${targetLanguage == 'ENGLISH' ? 'Experiencias de aprendizaje' : 'Learning Experiences'}">
+                Learning Experiences
+            </h2>
+        </div>
+
+        <div class="ratings-viewport"
+             role="region"
+             tabindex="0"
+             th:attr="aria-label=${targetLanguage == 'ENGLISH' ? 'Testimonios de estudiantes' : 'Student testimonials'}">
+            <div class="ratings-marquee">
+                <div class="ratings-track">
+                    <article class="rating-slide"
+                             role="group"
+                             aria-roledescription="slide"
+                             th:attr="aria-label=${studentRating.displayName}"
+                             th:each="studentRating : ${studentRatings}">
+                        <div class="wse-card h-100 bg-white p-4 shadow-sm">
+                            <img class="rating-avatar mb-3"
+                                 th:src="${studentRating.photoPath}"
+                                 th:alt="${studentRating.displayName}">
+                            <div class="mb-3"
+                                 th:attr="aria-label=${targetLanguage == 'ENGLISH' ? '5.00 de 5 estrellas' : '5.00 out of 5 stars'}">
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <span class="visually-hidden"
+                                      th:text="${targetLanguage == 'ENGLISH' ? '5.00 de 5 estrellas' : '5.00 out of 5 stars'}">
+                                    5.00 out of 5 stars
+                                </span>
+                            </div>
+                            <blockquote class="mb-3 text-secondary" th:text="${'“' + studentRating.comment + '”'}">
+                                “Excellent lessons.”
+                            </blockquote>
+                            <p class="mb-0 fw-semibold text-woodland-dark" th:text="${studentRating.displayName}">
+                                Student
+                            </p>
+                        </div>
+                    </article>
+                </div>
+                <div class="ratings-track" aria-hidden="true">
+                    <article class="rating-slide" th:each="studentRating : ${studentRatings}">
+                        <div class="wse-card h-100 bg-white p-4 shadow-sm">
+                            <img class="rating-avatar mb-3"
+                                 th:src="${studentRating.photoPath}"
+                                 alt=""
+                                 aria-hidden="true">
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                                <i class="bi bi-star-fill text-warning" aria-hidden="true"></i>
+                            </div>
+                            <blockquote class="mb-3 text-secondary" th:text="${'“' + studentRating.comment + '”'}">
+                                “Excellent lessons.”
+                            </blockquote>
+                            <p class="mb-0 fw-semibold text-woodland-dark" th:text="${studentRating.displayName}">
+                                Student
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+        <div class="ratings-controls d-flex justify-content-center align-items-center gap-2 mt-3">
+            <button type="button" class="btn btn-sm btn-wse-outline"
+                    data-ratings-action="previous"
+                    th:aria-label="${targetLanguage == 'ENGLISH' ? 'Testimonio anterior' : 'Previous testimonial'}">
+                <i class="bi bi-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn btn-sm btn-wse-outline"
+                    data-ratings-action="toggle"
+                    aria-pressed="false"
+                    th:aria-label="${targetLanguage == 'ENGLISH' ? 'Pausar testimonios' : 'Pause testimonials'}">
+                <i class="bi bi-pause-fill" aria-hidden="true"></i>
+                <span class="visually-hidden" data-ratings-toggle-label
+                      th:text="${targetLanguage == 'ENGLISH' ? 'Pausar testimonios' : 'Pause testimonials'}">
+                    Pause testimonials
+                </span>
+            </button>
+            <button type="button" class="btn btn-sm btn-wse-outline"
+                    data-ratings-action="next"
+                    th:aria-label="${targetLanguage == 'ENGLISH' ? 'Siguiente testimonio' : 'Next testimonial'}">
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="text-center mt-4">
+            <a class="btn btn-wse-outline"
+               th:href="@{/rate(lang=${targetLanguage})}">
+                <i class="bi bi-chat-heart me-2"></i>
+                <span th:text="${targetLanguage == 'ENGLISH' ? 'Comparte tu experiencia' : 'Share Your Experience'}">
+                    Share Your Experience
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ======================================================== -->
+<!-- 7. INVITATION CARD  -->
 <!-- ======================================================== -->
 <section class="py-5 wse-section-bg text-center">
     <div class="container px-3">
@@ -402,5 +516,6 @@
     </div>
 </footer>
 
+<script th:src="@{/js/ratings-carousel.js}" defer></script>
 </body>
 </html>
