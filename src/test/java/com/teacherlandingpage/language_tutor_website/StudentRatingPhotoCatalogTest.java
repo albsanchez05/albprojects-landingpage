@@ -14,10 +14,11 @@ class StudentRatingPhotoCatalogTest
     @Test
     void allowsOnlyKnownPhotoKeys()
     {
-        assertTrue(photoCatalog.isAllowed("green"));
-        assertTrue(photoCatalog.isAllowed("default"));
+        assertTrue(photoCatalog.isAllowed("female-afro-hair-style-funk-svgrepo-com"));
         assertTrue(photoCatalog.isAllowed(null));
         assertTrue(photoCatalog.isAllowed(""));
+        assertFalse(photoCatalog.isAllowed("green"));
+        assertFalse(photoCatalog.isAllowed("default"));
         assertFalse(photoCatalog.isAllowed("../../private-file"));
     }
 
@@ -25,8 +26,19 @@ class StudentRatingPhotoCatalogTest
     void fallsBackToDefaultForUnknownPhotoKey()
     {
         assertEquals(
-            "/images/testimonials/default-avatar.svg",
+            "/images/testimonials/female-afro-hair-style-funk-svgrepo-com.svg",
             photoCatalog.path("unknown")
         );
+    }
+
+    @Test
+    void exposesAllBuiltInAvatarsWithSafePaths()
+    {
+        assertEquals(24, photoCatalog.options().size());
+        assertTrue(photoCatalog.isAllowed("female-afro-hair-style-funk-svgrepo-com"));
+        assertTrue(photoCatalog.isAllowed("male-young-party-sunglasses-svgrepo-com"));
+        assertTrue(photoCatalog.options().stream()
+            .allMatch(option -> option.path().startsWith("/images/testimonials/")
+                && option.path().endsWith(".svg")));
     }
 }

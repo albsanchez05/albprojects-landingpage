@@ -65,14 +65,20 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label for="photoKey" class="form-label">Generic Photo</label>
-                    <select id="photoKey" th:field="*{photoKey}" class="form-select">
-                        <option th:each="photoKey : ${photoOptions}"
-                                th:value="${photoKey}"
-                                th:text="${#strings.capitalize(photoKey)}">
-                            Default
-                        </option>
-                    </select>
+                    <fieldset>
+                        <legend class="form-label">Generic Photo</legend>
+                        <div class="avatar-catalog" role="radiogroup">
+                            <label class="avatar-option" th:each="photoOption : ${photoOptions}"
+                                   th:for="${'admin-photo-' + photoOption.key}">
+                                <input class="avatar-option-input" type="radio" name="photoKey"
+                                       th:id="${'admin-photo-' + photoOption.key}"
+                                       th:value="${photoOption.key}"
+                                       th:checked="${studentRating.photoKey == photoOption.key}">
+                                <img class="avatar-option-image" th:src="${photoOption.path}"
+                                     th:alt="${photoOption.key}">
+                            </label>
+                        </div>
+                    </fieldset>
                     <div class="text-danger small" th:if="${#fields.hasErrors('photoKey')}" th:errors="*{photoKey}"></div>
                 </div>
                 <div class="col-12">

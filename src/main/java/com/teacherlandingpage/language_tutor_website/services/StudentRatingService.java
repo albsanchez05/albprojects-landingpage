@@ -55,6 +55,8 @@ public class StudentRatingService
 
     private String normalizePhotoKey(String photoKey)
     {
-        return photoKey == null || photoKey.isBlank() ? "default" : photoKey;
+        return photoKey == null || photoKey.isBlank()
+            ? "female-afro-hair-style-funk-svgrepo-com"
+            : photoKey;
     }
 }

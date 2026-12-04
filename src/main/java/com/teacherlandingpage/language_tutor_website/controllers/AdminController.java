@@ -66,7 +66,7 @@ public class AdminController
         model.addAttribute("ratings", findRatingsForAdmin());
         model.addAttribute("totalRatings", studentRatingRepository.count());
         model.addAttribute("studentRating", newRating());
-        model.addAttribute("photoOptions", studentRatingPhotoCatalog.keys());
+        model.addAttribute("photoOptions", studentRatingPhotoCatalog.options());
         return "admin-ratings";
     }
 
@@ -92,7 +92,7 @@ public class AdminController
     public String editRating(@PathVariable Long id, Model model)
     {
         model.addAttribute("studentRating", findRating(id));
-        model.addAttribute("photoOptions", studentRatingPhotoCatalog.keys());
+        model.addAttribute("photoOptions", studentRatingPhotoCatalog.options());
         return "admin-rating-edit";
     }
 
@@ -109,7 +109,7 @@ public class AdminController
         if (bindingResult.hasErrors()) {
             submittedRating.setId(id);
             model.addAttribute("studentRating", submittedRating);
-            model.addAttribute("photoOptions", studentRatingPhotoCatalog.keys());
+            model.addAttribute("photoOptions", studentRatingPhotoCatalog.options());
             return "admin-rating-edit";
         }
 
@@ -144,7 +144,7 @@ public class AdminController
         StudentRating rating = new StudentRating();
         rating.setRating(new BigDecimal("5.00"));
         rating.setTargetLanguage("ENGLISH");
-        rating.setPhotoKey("default");
+        rating.setPhotoKey("female-afro-hair-style-funk-svgrepo-com");
         return rating;
     }
 
@@ -152,7 +152,7 @@ public class AdminController
     {
         model.addAttribute("ratings", findRatingsForAdmin());
         model.addAttribute("totalRatings", studentRatingRepository.count());
-        model.addAttribute("photoOptions", studentRatingPhotoCatalog.keys());
+        model.addAttribute("photoOptions", studentRatingPhotoCatalog.options());
     }
 
     private List<StudentRating> findRatingsForAdmin()
@@ -177,7 +177,9 @@ public class AdminController
 
     private String normalizePhotoKey(String photoKey)
     {
-        return photoKey == null || photoKey.isBlank() ? "default" : photoKey;
+        return photoKey == null || photoKey.isBlank()
+            ? "female-afro-hair-style-funk-svgrepo-com"
+            : photoKey;
     }
 
     private StudentRating findRating(Long id)

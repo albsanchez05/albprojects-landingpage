@@ -187,7 +187,9 @@ class WebsiteMvcTests
         mockMvc.perform(get("/rate").param("lang", "SPANISH"))
             .andExpect(status().isOk())
             .andExpect(view().name("student-rating"))
-            .andExpect(content().string(containsString("Submit Rating")));
+            .andExpect(content().string(containsString("Submit Rating")))
+            .andExpect(content().string(containsString("avatar-catalog")))
+            .andExpect(content().string(containsString("female-afro-hair-style-funk-svgrepo-com.svg")));
     }
 
     @Test
@@ -199,14 +201,17 @@ class WebsiteMvcTests
                 .param("comment", "The lessons were practical and useful.")
                 .param("rating", "5.00")
                 .param("targetLanguage", "ENGLISH")
-                .param("photoKey", "green")
+                .param("photoKey", "male-smart-young-student-svgrepo-com")
                 .param("publicationConsent", "true"))
             .andExpect(status().is3xxRedirection())
             .andExpect(redirectedUrl("/rate?lang=ENGLISH&submitted=true"));
 
         StudentRating savedRating = studentRatingRepository.findAll().get(0);
         org.junit.jupiter.api.Assertions.assertFalse(savedRating.isApproved());
-        org.junit.jupiter.api.Assertions.assertEquals("green", savedRating.getPhotoKey());
+        org.junit.jupiter.api.Assertions.assertEquals(
+            "male-smart-young-student-svgrepo-com",
+            savedRating.getPhotoKey()
+        );
     }
 
     @Test
@@ -233,7 +238,7 @@ class WebsiteMvcTests
                 .param("comment", "The lessons were practical and useful.")
                 .param("rating", "5.00")
                 .param("targetLanguage", "ENGLISH")
-                .param("photoKey", "default"))
+                .param("photoKey", "female-afro-hair-style-funk-svgrepo-com"))
             .andExpect(status().isOk())
             .andExpect(view().name("student-rating"));
 
@@ -347,6 +352,19 @@ class WebsiteMvcTests
             mockMvc.perform(get("/admin/ratings"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/admin/login"))
+        );
+    }
+
+    @Test
+    void adminRatingFormRendersVisualAvatarCatalogue()
+    {
+        org.junit.jupiter.api.Assertions.assertDoesNotThrow(() ->
+            mockMvc.perform(get("/admin/ratings")
+                    .with(user("test-admin").roles("ADMIN")))
+                .andExpect(status().isOk())
+                .andExpect(view().name("admin-ratings"))
+                .andExpect(content().string(containsString("avatar-catalog")))
+                .andExpect(content().string(containsString("male-smart-young-student-svgrepo-com.svg")))
         );
     }
 

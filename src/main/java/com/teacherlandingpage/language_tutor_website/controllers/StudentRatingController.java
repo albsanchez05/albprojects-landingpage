@@ -94,7 +94,7 @@ public class StudentRatingController
         StudentRatingSubmission submission = new StudentRatingSubmission();
         submission.setTargetLanguage(targetLanguage);
         submission.setRating(new java.math.BigDecimal("5.00"));
-        submission.setPhotoKey("default");
+        submission.setPhotoKey("female-afro-hair-style-funk-svgrepo-com");
         return submission;
     }
 
@@ -103,7 +103,7 @@ public class StudentRatingController
         boolean isEnglishCourse = "ENGLISH".equals(targetLanguage);
         model.addAttribute("targetLanguage", targetLanguage);
         model.addAttribute("isEnglishCourse", isEnglishCourse);
-        model.addAttribute("photoOptions", photoCatalog.keys());
+        model.addAttribute("photoOptions", photoCatalog.options());
     }
 
     private String normalizeTargetLanguage(String language)
