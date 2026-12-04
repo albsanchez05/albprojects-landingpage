@@ -120,6 +120,24 @@ body {
     font-size: 0.85rem;
     font-weight: 700;
     display: inline-block;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+.lesson-identity {
+    min-width: 0;
+}
+
+.lesson-rating-badge {
+    position: absolute;
+    top: -1.15rem;
+    right: -0.35rem;
+    z-index: 1;
+    white-space: nowrap;
+    gap: 0.15rem !important;
+    padding: 0.2rem 0.4rem !important;
+    font-size: 0.65rem !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 /* Student rating marquee */
@@ -364,18 +382,43 @@ body {
 @media (max-width: 767.98px) {
     .split-container {
         flex-direction: column;
+        min-height: 0;
     }
     .split-panel-spanish {
         border-right: none;
         border-bottom: 2px solid rgba(255, 255, 255, 0.2);
     }
+
+    .split-panel-spanish,
+    .split-panel-english {
+        flex: 0 0 auto;
+        min-height: 50svh;
+        padding: 2.5rem 1.5rem !important;
+    }
+
+    .homepage-card {
+        max-width: 280px;
+        background-color: rgba(255, 255, 255, 0.78);
+    }
+
+    .lesson-rating-badge {
+        top: -0.65rem;
+        right: -0.25rem;
+        font-size: 0.55rem !important;
+    }
 }
 
 @media (max-width: 575.98px) {
-    .rounded-rectangle-card {
-        max-width: 340px;
+    .split-panel-spanish,
+    .split-panel-english {
+        padding: 2.5rem 1rem !important;
+    }
+
+    .homepage-card {
+        max-width: 260px;
         border-radius: 20px;
-        padding: 1.75rem 1.25rem;
+        padding: 1.5rem 1rem;
+        background-color: rgba(255, 255, 255, 0.8);
     }
 
     .rounded-rectangle-card h1 {
@@ -390,5 +433,13 @@ body {
 
     .benefit-chip i {
         font-size: 1.1rem;
+    }
+
+    .lesson-identity {
+        flex-wrap: wrap;
+    }
+
+    .lesson-rating-badge {
+        right: -0.15rem;
     }
 }

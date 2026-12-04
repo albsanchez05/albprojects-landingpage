@@ -82,26 +82,8 @@
                         <div id="lessons-fallback-icon" style="display: none;" class="fs-1 text-forest-green py-4">
                             <i class="bi bi-person-circle" style="font-size: 6rem;"></i>
                         </div>
-                    </div>
-                </div>
 
-                <!-- Unified Tutor Identity & Bio -->
-                <div class="col-12 col-md">
-
-                    <!-- Top Identity Row: Badge + Tutor Name + Rating -->
-                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="wse-badge"
-                                  th:text="${targetLanguage == 'ENGLISH' ? 'Profesor Certificado' : 'Certified Instructor'}">
-                                Profesor Certificado
-                            </span>
-                            <span class="text-muted small">·</span>
-                            <span class="text-muted small fw-semibold"
-                                  th:text="${targetLanguage == 'ENGLISH' ? 'Graduado en Lenguas Modernas | CELTA | TKT' : 'Modern Languages Graduate | CELTA | TKT'}">
-                                Especialista en TBL
-                            </span>
-                        </div>
-                        <div class="d-inline-flex align-items-center gap-1 text-warning small bg-light px-2 py-1 rounded-pill border">
+                        <div class="lesson-rating-badge d-inline-flex align-items-center gap-1 text-warning small bg-light px-2 py-1 rounded-pill border">
                             <i class="bi bi-star-fill"></i>
                             <i class="bi bi-star-fill"></i>
                             <i class="bi bi-star-fill"></i>
@@ -111,6 +93,25 @@
                             <span class="text-muted"
                                   th:text="${targetLanguage == 'ENGLISH' ? '(+10 años)' : '(+10 years)'}">
                                 (+10 years)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unified Tutor Identity & Bio -->
+                <div class="col-12 col-md">
+
+                    <!-- Top Identity Row: Badge + Tutor Name + Rating -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <div class="lesson-identity d-flex align-items-center gap-2">
+                            <span class="wse-badge"
+                                  th:text="${targetLanguage == 'ENGLISH' ? 'Profesor Certificado' : 'Certified Instructor'}">
+                                Profesor Certificado
+                            </span>
+                            <span class="text-muted small">·</span>
+                            <span class="text-muted small fw-semibold"
+                                  th:text="${targetLanguage == 'ENGLISH' ? 'Graduado en Lenguas Modernas | CELTA | TKT' : 'Modern Languages Graduate | CELTA | TKT'}">
+                                Especialista en TBL
                             </span>
                         </div>
                     </div>
