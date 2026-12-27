@@ -432,8 +432,13 @@ fieldset > legend.form-label {
 
 @media (max-width: 767.98px) {
     .split-container {
-        flex-direction: column;
+        display: grid;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        flex: 0 0 auto;
+        height: calc(100svh - 75px);
+        height: calc(100dvh - 75px);
         min-height: 0;
+        overflow: hidden;
     }
     .split-panel-spanish {
         border-right: none;
@@ -442,14 +447,45 @@ fieldset > legend.form-label {
 
     .split-panel-spanish,
     .split-panel-english {
-        flex: 0 0 auto;
-        min-height: 50svh;
-        padding: 2.5rem 1.5rem !important;
+        min-height: 0;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .split-panel-spanish {
+        border-right: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .split-panel-english {
+        min-height: 0;
+    }
+
+    .split-panel-spanish,
+    .split-panel-english {
+        padding: 0.75rem 1.5rem !important;
     }
 
     .homepage-card {
         max-width: 280px;
         background-color: rgba(255, 255, 255, 0.78);
+        padding: 0.85rem 0.75rem;
+    }
+
+    .homepage-card h1 {
+        font-size: 1.05rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+
+    .homepage-card .flex-column {
+        gap: 0.35rem !important;
+        margin-bottom: 0.65rem !important;
+    }
+
+    .homepage-card .btn-wse-primary {
+        padding-top: 0.4rem !important;
+        padding-bottom: 0.4rem !important;
+        font-size: 0.85rem !important;
     }
 
     .lesson-rating-badge {
@@ -462,28 +498,32 @@ fieldset > legend.form-label {
 @media (max-width: 575.98px) {
     .split-panel-spanish,
     .split-panel-english {
-        padding: 2.5rem 1rem !important;
+        padding: 0.5rem 1rem !important;
     }
 
     .homepage-card {
         max-width: 260px;
         border-radius: 20px;
-        padding: 1.5rem 1rem;
+        padding: 0.7rem 0.65rem;
         background-color: rgba(255, 255, 255, 0.8);
     }
 
-    .rounded-rectangle-card h1 {
-        font-size: 1.25rem !important;
+    .homepage-card h1 {
+        font-size: 0.95rem !important;
     }
 
     .benefit-chip {
-        font-size: 0.8rem;
-        padding: 8px 10px;
-        gap: 8px;
+        font-size: 0.7rem;
+        padding: 5px 7px;
+        gap: 6px;
     }
 
     .benefit-chip i {
-        font-size: 1.1rem;
+        font-size: 0.9rem;
+    }
+
+    .homepage-card .d-flex.justify-content-center {
+        font-size: 0.65rem !important;
     }
 
     .lesson-identity {
@@ -492,5 +532,98 @@ fieldset > legend.form-label {
 
     .lesson-rating-badge {
         right: -0.15rem;
+    }
+}
+
+@media (max-width: 430px) {
+    .split-panel-spanish,
+    .split-panel-english {
+        padding: 0.35rem 0.6rem !important;
+    }
+
+    .homepage-card {
+        max-width: 225px;
+        padding: 0.5rem 0.45rem;
+        border-radius: 16px;
+    }
+
+    .homepage-card h1 {
+        font-size: 0.82rem !important;
+        margin-bottom: 0.3rem !important;
+    }
+
+    .homepage-card .flex-column {
+        gap: 0.2rem !important;
+        margin-bottom: 0.35rem !important;
+    }
+
+    .homepage-card .benefit-chip {
+        font-size: 0.62rem;
+        line-height: 1.1;
+        padding: 3px 5px;
+        gap: 4px;
+        border-radius: 8px;
+    }
+
+    .homepage-card .benefit-chip i {
+        font-size: 0.72rem;
+    }
+
+    .homepage-card .btn-wse-primary {
+        padding: 0.28rem 0.45rem !important;
+        font-size: 0.7rem !important;
+        margin-bottom: 0.15rem !important;
+    }
+
+    .homepage-card .d-flex.justify-content-center {
+        font-size: 0.54rem !important;
+        gap: 0.25rem !important;
+    }
+}
+
+@media (max-width: 340px) {
+    .split-panel-spanish,
+    .split-panel-english {
+        padding: 0.3rem 0.5rem !important;
+    }
+
+    .homepage-card {
+        max-width: 220px;
+        padding: 0.4rem 0.35rem;
+        border-radius: 16px;
+        zoom: 0.82;
+    }
+
+    .homepage-card h1 {
+        font-size: 0.76rem !important;
+        margin-bottom: 0.2rem !important;
+    }
+
+    .homepage-card .flex-column {
+        gap: 0.15rem !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    .homepage-card .benefit-chip {
+        font-size: 0.58rem;
+        line-height: 1.1;
+        padding: 2px 4px;
+        gap: 3px;
+        border-radius: 8px;
+    }
+
+    .homepage-card .benefit-chip i {
+        font-size: 0.68rem;
+    }
+
+    .homepage-card .btn-wse-primary {
+        padding: 0.22rem 0.4rem !important;
+        font-size: 0.66rem !important;
+        margin-bottom: 0.15rem !important;
+    }
+
+    .homepage-card .d-flex.justify-content-center {
+        font-size: 0.5rem !important;
+        gap: 0.2rem !important;
     }
 }
