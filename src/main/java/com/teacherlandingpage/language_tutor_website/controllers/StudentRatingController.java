@@ -2,7 +2,9 @@ package com.teacherlandingpage.language_tutor_website.controllers;
 
 import com.teacherlandingpage.language_tutor_website.config.StudentRatingPhotoCatalog;
 import com.teacherlandingpage.language_tutor_website.models.StudentRatingSubmission;
+import com.teacherlandingpage.language_tutor_website.models.StudentRating;
 import com.teacherlandingpage.language_tutor_website.services.StudentRatingService;
+import com.teacherlandingpage.language_tutor_website.services.NotificationEmailService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,14 +25,17 @@ public class StudentRatingController
 {
     private final StudentRatingService studentRatingService;
     private final StudentRatingPhotoCatalog photoCatalog;
+    private final NotificationEmailService notificationEmailService;
 
     public StudentRatingController(
         StudentRatingService studentRatingService,
-        StudentRatingPhotoCatalog photoCatalog
+        StudentRatingPhotoCatalog photoCatalog,
+        NotificationEmailService notificationEmailService
     )
     {
         this.studentRatingService = studentRatingService;
         this.photoCatalog = photoCatalog;
+        this.notificationEmailService = notificationEmailService;
     }
 
     @InitBinder("submission")
@@ -83,7 +88,8 @@ public class StudentRatingController
             return "student-rating";
         }
 
-        studentRatingService.submit(submission);
+        StudentRating savedRating = studentRatingService.submit(submission);
+        notificationEmailService.notifyStudentRating(savedRating);
         redirectAttributes.addAttribute("lang", targetLanguage);
         redirectAttributes.addAttribute("submitted", true);
         return "redirect:/rate";

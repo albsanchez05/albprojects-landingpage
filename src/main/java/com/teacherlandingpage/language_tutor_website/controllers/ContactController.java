@@ -2,6 +2,7 @@ package com.teacherlandingpage.language_tutor_website.controllers;
 
 import com.teacherlandingpage.language_tutor_website.models.ContactInquiry;
 import com.teacherlandingpage.language_tutor_website.repositories.ContactInquiryRepository;
+import com.teacherlandingpage.language_tutor_website.services.NotificationEmailService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
@@ -16,13 +17,16 @@ import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 public class ContactController {
 
     private final ContactInquiryRepository contactInquiryRepository;
+    private final NotificationEmailService notificationEmailService;
     private final int retentionDays;
 
     public ContactController(
             ContactInquiryRepository contactInquiryRepository,
+            NotificationEmailService notificationEmailService,
             @Value("${app.inquiries.retention-days:365}") int retentionDays
     ) {
         this.contactInquiryRepository = contactInquiryRepository;
+        this.notificationEmailService = notificationEmailService;
         this.retentionDays = retentionDays;
     }
 
@@ -85,6 +89,7 @@ public class ContactController {
 
         // Save the inquiry to the database
         contactInquiryRepository.save(inquiry);
+        notificationEmailService.notifyContactInquiry(inquiry);
 
         boolean isEnglishCourse = "ENGLISH".equalsIgnoreCase(targetLang);
         String successMessage = isEnglishCourse ?
